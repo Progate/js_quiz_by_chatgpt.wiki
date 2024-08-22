@@ -44,23 +44,3 @@ app.get('/challenge', (req, res) => {
     res.render('challenge', { problem }); // problemがundefinedになる可能性がある
 });
 ```
-
-## ２. APIのエラーハンドリング
-
-### 例: APIエラー時の処理
-
-APIの呼び出しに失敗した場合、エラーメッセージを表示することで、ユーザーに適切なフィードバックを提供します。
-
-```javascript
-app.get('/challenge', async (req, res) => {
-    try {
-        const problem = await getProblemFromAPI();
-        res.render('challenge', { problem });
-    } catch (error) {
-        console.error('APIリクエストエラー:', error);
-        res.status(500).render('error', { message: 'データの取得に失敗しました。もう一度お試しください。' });
-    }
-});
-```
-
-- **説明**: エラーハンドリングにより、API呼び出しに失敗した場合でも、ユーザーにエラーメッセージを表示するページ（例えば`error.ejs`）をレンダリングして、問題の発生を知らせます。
